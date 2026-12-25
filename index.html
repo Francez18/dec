@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary ❤️</title>
+
+    <style>
+        :root {
+            --bg: #160f22;
+            --pink: #ff8fb3;
+            --cream: #fff1e7;
+            --gold: #ffd58a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            color: var(--cream);
+            font-family: Georgia, serif;
+            background: radial-gradient(ellipse at 50% 20%,
+                    #382344,
+                    #1d142b 48%,
+                    #100c19);
+        }
+
+        .scene {
+            width: min(100%, 620px);
+            text-align: center;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            font: 600 11px Arial;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 7vw, 3.5rem);
+            margin: 12px 0 8px;
+        }
+
+        .sub {
+            color: #e7cbd8;
+            font: 15px/1.6 Arial;
+            margin: 0 auto 28px;
+        }
+
+        /* CAKE */
+
+        .cake-wrap {
+            position: relative;
+            width: 250px;
+            height: 230px;
+            margin: 0 auto 22px;
+        }
+
+        .plate {
+            position: absolute;
+            bottom: 13px;
+            left: 10px;
+            width: 230px;
+            height: 18px;
+            border-radius: 50%;
+            background: #d9c2d7;
+            box-shadow: 0 7px 0 #8d6b91;
+        }
+
+        .cake {
+            position: absolute;
+            bottom: 29px;
+            left: 36px;
+            width: 178px;
+            height: 105px;
+            border-radius: 15px 15px 10px 10px;
+            background: linear-gradient(90deg,
+                    #e88ba9,
+                    #ffc0c8 48%,
+                    #e88ba9);
+            box-shadow: inset 0 -13px #c76e91, 0 12px 25px #0005;
+        }
+
+        .icing {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 24px;
+            border-radius: 15px 15px 12px 12px;
+            background: #fff0e8;
+        }
+
+        .icing:after {
+            content: "";
+            position: absolute;
+            left: 15px;
+            right: 15px;
+            top: 12px;
+            height: 19px;
+            background: radial-gradient(circle at 10px 0,
+                    #fff0e8 10px,
+                    transparent 11px) 0 0 / 35px 22px repeat-x;
+        }
+
+        /* CANDLE */
+
+        .candle {
+            position: absolute;
+            z-index: 2;
+            bottom: 133px;
+            left: 119px;
+            width: 13px;
+            height: 58px;
+            border-radius: 5px 5px 2px 2px;
+            cursor: pointer;
+            background: repeating-linear-gradient(135deg,
+                    #fff2e5 0 7px,
+                    #f5a4bd 7px 14px);
+        }
+
+        .flame {
+            position: absolute;
+            width: 19px;
+            height: 27px;
+            left: -3px;
+            top: -26px;
+            border-radius: 50% 50% 45% 45%;
+            background: radial-gradient(ellipse at 50% 65%,
+                    #fff8b5 0 20%,
+                    #ffb347 45%,
+                    #ff7b42 75%);
+            transform-origin: 50% 90%;
+            animation: flicker .7s infinite alternate;
+            filter: drop-shadow(0 0 10px #ffb347);
+        }
+
+        @keyframes flicker {
+            from {
+                transform: rotate(-5deg) scale(.96);
+            }
+
+            to {
+                transform: rotate(5deg) scale(1.05);
+            }
+        }
+
+        .flame.blowing {
+            animation: blowAway .45s ease-in forwards;
+        }
+
+        .flame.out {
+            display: none;
+        }
+
+        @keyframes blowAway {
+            0% {
+                transform: rotate(0deg) scale(1);
+                opacity: 1;
+            }
+
+            35% {
+                transform: rotate(35deg) scale(.8, 1.1);
+            }
+
+            65% {
+                transform: rotate(75deg) scale(.5, .8);
+                opacity: .7;
+            }
+
+            100% {
+                transform: rotate(100deg) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* SMOKE */
+
+        .smoke {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            left: 0;
+            top: -28px;
+            border-radius: 50%;
+            background: #d9d0dd;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .smoke.show {
+            animation: smokeRise 1.3s ease-out forwards;
+        }
+
+        @keyframes smokeRise {
+            0% {
+                opacity: 0;
+                transform: translate(0, 0) scale(.4);
+            }
+
+            25% {
+                opacity: .7;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(8px, -45px) scale(2.5);
+            }
+        }
+
+        .hint {
+            color: var(--gold);
+            font: 600 14px Arial;
+            margin: 8px 0 24px;
+        }
+
+        /* LETTER TRANSITIONS */
+
+        .panel {
+            display: none;
+            animation: fade .65s ease both;
+        }
+
+        .panel.show {
+            display: block;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* LETTER DESIGN */
+
+        .letter,
+        .love-list {
+            text-align: left;
+            background: #fff8f0;
+            color: #483044;
+            padding: clamp(22px, 5vw, 34px);
+            border-radius: 18px;
+            box-shadow: 0 15px 45px #0005;
+            font: 16px/1.8 Georgia;
+        }
+
+        .letter h2,
+        .love-list h2 {
+            text-align: center;
+            color: #a34c75;
+            margin: 0 0 16px;
+            font-size: 1.65rem;
+        }
+
+        .signature {
+            margin-top: 25px;
+        }
+
+        /* SECRET CLICKABLE LOVE MESSAGE */
+
+        .secret-love {
+            text-align: center;
+            margin-top: 30px;
+            /* color: #483044; */
+            color: #ff9ecb;
+        }
+
+        #moreLove {
+            color: #bd638a;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all .3s ease;
+            display: inline-block;
+            position: relative;
+            z-index: 5;
+        }
+
+        #moreLove:hover {
+            color: #e45b91;
+            text-shadow: 0 0 8px #f5a4bd;
+            transform: scale(1.05);
+        }
+
+        #moreLove:focus-visible {
+            outline: 2px solid #bd638a;
+            outline-offset: 4px;
+            border-radius: 4px;
+        }
+
+        /* SECOND LETTER */
+
+        .love-list ul {
+            padding-left: 22px;
+        }
+
+        .love-list li {
+            margin: 9px 0;
+        }
+
+        .footer {
+            color: #bda8c1;
+            font: 12px Arial;
+            margin-top: 24px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="scene">
+
+        <!-- FIRST SCREEN: CAKE -->
+
+        <section id="intro">
+
+            <div class="eyebrow">A little surprise for you</div>
+
+            <h1>Happy Anniversary!</h1>
+
+            <p class="sub">
+                One cake. One candle. One very special person.
+                <br>
+                Make a wish, my favorite human. 💗
+            </p>
+
+            <div class="cake-wrap">
+
+                <div class="plate"></div>
+
+                <div class="cake">
+                    <div class="icing"></div>
+                </div>
+
+                <div class="candle" id="candle" role="button" tabindex="0" aria-label="Blow out the candle">
+                    <div class="flame" id="flame"></div>
+                    <div class="smoke" id="smoke"></div>
+                </div>
+
+            </div>
+
+            <p class="hint" id="hint">
+                ✨ Tap the candle to blow it out ✨
+            </p>
+
+        </section>
+
+
+        <!-- SECOND SCREEN: FIRST LOVE LETTER -->
+
+        <section id="firstLetter" class="panel">
+
+            <div class="letter">
+
+                <h2>To my favorite person,</h2>
+
+                <p>
+                    Happy first anniversary, my love. ❤️
+                </p>
+
+                <p>
+                    I wish I could be right there beside you,
+                    sharing this little cake and stealing a bite
+                    of your frosting or you know hehe 😏 Even with all the distance
+                    between us, you make my days feel warmer
+                    and my world feel a little brighter.
+                </p>
+
+                <p>
+                    Thank you for being part of my life,
+                    for being my partner, my duo, my best friend,
+                    and my favourite person to laugh with.
+                    I love you more than words can say, 
+                    and I can't wait to see what the future holds for us.
+                </p>
+
+                <p>
+                    Thank you for being patient with me too,
+                    for loving me even when I don't deserve it,
+                    and for always being there to support me.
+                </p>
+
+                <p>
+                    Here's to many more years of love, laughter,
+                    and happiness together. I love you more than
+                    anything in this world, and I can't wait to
+                    celebrate many more anniversaries with you.
+                </p>
+
+                <p class="signature">
+                    Forever cheering for you,
+                    <br>
+                    <em>Your favorite person 💗</em>
+                </p>
+
+            </div>
+
+            <!-- SECRET CLICKABLE MESSAGE -->
+
+            <p class="secret-love">
+                <span id="moreLove" role="button" tabindex="0">
+                    I love you
+                </span>, my love ❤️
+            </p>
+
+        </section>
+
+
+        <!-- THIRD SCREEN: LITTLE REASONS -->
+
+        <section id="secondLetter" class="panel">
+
+            <div class="love-list">
+
+                <h2>Reasons I love you 💌</h2>
+
+                <p>
+                    In case you ever forget, here's a little
+                    reminder that I love you...
+                </p>
+
+                <ul>
+                    <li>
+                        I love you when you're mad—even when
+                        I have no idea what to say lol.
+                    </li>
+
+                    <li>
+                        I love you when you're upset
+                        and maybe need a hug or some space.
+                    </li>
+
+                    <li>
+                        I love you when you're being your
+                        goofy self and making me laugh.
+                    </li>
+
+                    <li>
+                        I love you when you're high
+                        and your words are a little jumbled.
+                    </li>
+
+                    <li>
+                        I love you when you're happy and being
+                        your adorable self.
+                    </li>
+
+                    <li>
+                        I love you when you're sleepy and
+                        barely making sense.
+                    </li>
+
+                    <li>
+                        I love you when you're focused on D&amp;D
+                        and in your own little world.
+                    </li>
+
+                    <li>
+                        I love you when you're quiet and need
+                        some time to yourself.
+                    </li>
+
+                    <li>
+                        I love you on your good days and on
+                        your difficult days.
+                    </li>
+
+                    <li>
+                        I love you when we're laughing over
+                        absolutely nothing.
+                    </li>
+
+                    <li>
+                        I love you when the distance feels
+                        annoying and we miss each other.
+                    </li>
+
+                    <li>
+                        I love you just because you're you.
+                        No special reason needed.
+                    </li>
+
+                    <li>
+                        I love you, my love,
+                        there's a lot more but I can't fit it all 
+                        in this little list. 😘
+                    </li>
+                </ul>
+
+                <p style="text-align:center; font-weight:bold; color:#a34c75">
+                    Every version of you. Every day. Always. ❤️
+                </p>
+
+            </div>
+
+            <p class="footer">
+                End of message. Beginning of a million more
+                "I love yous."
+            </p>
+
+        </section>
+
+        <p class="footer">
+            Made with lots of love, just for you.
+        </p>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const candle = document.getElementById("candle");
+        const flame = document.getElementById("flame");
+        const smoke = document.getElementById("smoke");
+        const hint = document.getElementById("hint");
+
+        const intro = document.getElementById("intro");
+        const first = document.getElementById("firstLetter");
+        const second = document.getElementById("secondLetter");
+
+        const loveLink = document.getElementById("moreLove");
+
+
+        // BLOW OUT THE CANDLE
+
+        function blowOut() {
+
+            if (
+                flame.classList.contains("blowing") ||
+                flame.classList.contains("out")
+            ) {
+                return;
+            }
+
+            flame.classList.add("blowing");
+
+            hint.textContent = "💨 Wish made! Your letter is waiting...";
+
+            setTimeout(() => {
+                flame.classList.add("out");
+                smoke.classList.add("show");
+            }, 450);
+
+            setTimeout(() => {
+                intro.classList.add("hidden");
+                first.classList.add("show");
+            }, 1600);
+
+        }
+
+
+        candle.addEventListener("click", blowOut);
+
+        candle.addEventListener("keydown", (event) => {
+
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                blowOut();
+            }
+
+        });
+
+
+        // OPEN THE SECOND LOVE LETTER
+
+        function openSecondLetter() {
+
+            first.classList.remove("show");
+            first.classList.add("hidden");
+
+            second.classList.add("show");
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+
+        loveLink.addEventListener("click", openSecondLetter);
+
+        loveLink.addEventListener("keydown", (event) => {
+
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openSecondLetter();
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
